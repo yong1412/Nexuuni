@@ -265,6 +265,44 @@ function startServer() {
         res.json(account);
     });
 
+        api.put('/me', async (req, res) => {
+        const name = typeof req.body?.full_name === 'string'
+            ? req.body.full_name.trim()
+            : '';
+
+        const email = typeof req.body?.email === 'string'
+            ? req.body.email.trim().toLowerCase()
+            : '';
+
+        if (!name || name.length > 120) {
+            return res.status(400).json({
+                error: 'Enter a full name of up to 120 characters.'
+            });
+        }
+
+        if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            return res.status(400).json({ error: 'Enter a valid email address.' });
+        }
+
+        const config = req.account.role === 'student' ? students : staff;
+        const accountId = req.account[config.id];
+
+        const [result] = await db.execute(
+            `UPDATE ${config.table}
+             SET full_name = ?, email = ?
+             WHERE ${config.id} = ? AND password_hash = ?`,
+            [name, email, accountId, req.session.accountVersion]
+        );
+
+        if (!result.affectedRows) {
+            return res.status(409).json({
+                error: 'Your account changed. Please sign in again and retry.'
+            });
+        }
+
+        return res.sendStatus(204);
+    });
+
         api.post('/me/password', allow('student'), loginLimit, async (req, res) => {
         const { currentPassword, newPassword } = req.body ?? {};
 

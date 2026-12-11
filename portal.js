@@ -384,6 +384,70 @@ function setupStudentPassword() {
     });
 }
 
+function setupProfileEditor(account) {
+    const panel = $('#profilePanel');
+
+    const editor = element('details');
+    editor.className = 'nexu-login-form';
+
+    const summary = element('summary', 'Edit profile');
+    summary.className = 'nexu-button';
+
+    const form = element('form');
+    form.className = 'nexu-login-form';
+
+    const fields = [
+        ['full_name', 'Full name', 'text', 120, 'name'],
+        ['email', 'Email', 'email', 254, 'email']
+    ];
+
+    for (const [key, title, type, maxLength, autocomplete] of fields) {
+        const label = element('label', title);
+        label.className = 'nexu-form-field';
+
+        const input = element('input');
+        input.name = key;
+        input.type = type;
+        input.required = true;
+        input.maxLength = maxLength;
+        input.autocomplete = autocomplete;
+        input.value = account[key] ?? '';
+
+        label.append(input);
+        form.append(label);
+    }
+
+    const message = element('p');
+    message.className = 'nexu-status';
+    message.setAttribute('role', 'status');
+
+    const save = element('button', 'Save profile');
+    save.type = 'submit';
+    save.className = 'nexu-button nexu-button-primary';
+
+    form.append(save, message);
+    editor.append(summary, form);
+    panel.append(editor);
+
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const data = Object.fromEntries(new FormData(form));
+        save.disabled = true;
+        message.textContent = 'Saving your profile…';
+
+        try {
+            await request('/me', 'PUT', data);
+
+            const url = new URL(window.location.href);
+            url.searchParams.set('profile', 'updated');
+            window.location.replace(url.href);
+        } catch (error) {
+            message.textContent = error.message;
+            save.disabled = false;
+        }
+    });
+}
+
 async function setupPortal() {
     try {
         const account = await request('/me');
@@ -396,7 +460,16 @@ async function setupPortal() {
         }
 
         renderProfile(account, isStudent);
-        pageStatus.textContent = '';
+        setupProfileEditor(account);
+
+        const url = new URL(window.location.href);
+        const profileUpdated = url.searchParams.get('profile') === 'updated';
+        pageStatus.textContent = profileUpdated ? 'Profile updated.' : '';
+
+        if (profileUpdated) {
+            url.searchParams.delete('profile');
+            window.history.replaceState(null, '', url.href);
+        }
 
         const logout = $('#logout');
         logout.addEventListener('click', async () => {
