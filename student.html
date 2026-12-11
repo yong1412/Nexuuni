@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal | Nexu University</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="portal.js" defer></script>
+</head>
+
+<body class="nexu-portal" data-page="student">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="nexu-header">
+    <div class="nexu-shell nexu-header-bar">
+      <a class="nexu-brand" href="index.html" aria-label="Nexu University home">
+        <img src="assets/images/nexu-logo.png" alt="Nexu University">
+      </a>
+
+      <nav class="nexu-header-nav" aria-label="University links">
+        <a href="index.html">University home</a>
+        <a href="contact.html">Contact support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="nexu-shell nexu-dashboard" id="main-content">
+    <div class="nexu-dashboard-hero">
+      <h1 id="portalHeading">Student Portal</h1>
+    </div>
+
+    <p class="nexu-status" id="status" role="status">Loading your profile…</p>
+
+    <section class="nexu-profile-card" id="profilePanel"
+             aria-labelledby="profile-heading" hidden>
+      <div class="nexu-profile-header">
+        <h2 id="profile-heading">My profile</h2>
+        <button class="nexu-button" id="logout" type="button">Sign out</button>
+      </div>
+
+      <dl class="nexu-profile-grid" id="profile"></dl>
+    </section>
+
+        <section class="nexu-profile-card" id="studentPasswordPanel"
+             aria-labelledby="student-password-heading" hidden>
+      <div class="nexu-profile-header">
+        <h2 id="student-password-heading">Change password</h2>
+      </div>
+
+      <form class="nexu-login-form" id="studentPasswordForm" method="post">
+        <div class="nexu-form-field">
+          <label for="currentPassword">Current password</label>
+          <input id="currentPassword" name="currentPassword" type="password"
+                 autocomplete="current-password" maxlength="128" required>
+        </div>
+
+        <div class="nexu-form-field">
+          <label for="newPassword">New password</label>
+          <input id="newPassword" name="newPassword" type="password"
+                 autocomplete="new-password" minlength="12" maxlength="128"
+                 placeholder="At least 12 characters" required>
+        </div>
+
+        <div class="nexu-form-field">
+          <label for="confirmPassword">Confirm new password</label>
+          <input id="confirmPassword" name="confirmPassword" type="password"
+                 autocomplete="new-password" minlength="12" maxlength="128" required>
+        </div>
+
+        <button class="nexu-button nexu-button-primary" type="submit">
+          Update password
+        </button>
+        <p class="nexu-status" id="studentPasswordStatus" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+
+  <footer class="nexu-shell nexu-footer">
+    &copy; 2026 Nexu University Concept
+  </footer>
+</body>
+</html>

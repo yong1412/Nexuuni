@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Portal | Nexu University</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="portal.js" defer></script>
+</head>
+
+<body class="nexu-portal" data-page="staff">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="nexu-header">
+    <div class="nexu-shell nexu-header-bar">
+      <a class="nexu-brand" href="index.html" aria-label="Nexu University home">
+        <img src="assets/images/nexu-logo.png" alt="Nexu University">
+      </a>
+
+      <nav class="nexu-header-nav" aria-label="University links">
+        <a href="index.html">University home</a>
+        <a href="contact.html">Contact support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="nexu-shell nexu-dashboard" id="main-content">
+    <div class="nexu-dashboard-hero">
+      <h1 id="portalHeading">Staff Portal</h1>
+    </div>
+
+    <p class="nexu-status" id="status" role="status">Loading your profile…</p>
+
+    <section class="nexu-profile-card" id="profilePanel"
+             aria-labelledby="profile-heading" hidden>
+      <div class="nexu-profile-header">
+        <h2 id="profile-heading">My profile</h2>
+        <button class="nexu-button" id="logout" type="button">Sign out</button>
+      </div>
+
+      <dl class="nexu-profile-grid" id="profile"></dl>
+    </section>
+
+    <div class="nexu-directories" id="directories"></div>
+
+    <dialog class="nexu-dialog" id="recordDialog" aria-labelledby="editorTitle">
+      <form id="recordForm" method="dialog">
+        <h2 id="editorTitle"></h2>
+        <div class="nexu-editor-fields" id="editorFields"></div>
+        <p class="nexu-status" id="editorStatus" role="status"></p>
+
+        <div class="nexu-dialog-actions">
+          <button class="nexu-button" id="cancelEdit" type="button">Cancel</button>
+          <button class="nexu-button nexu-button-primary" type="submit">
+            Save record
+          </button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <footer class="nexu-shell nexu-footer">
+    &copy; 2026 Nexu University Concept
+  </footer>
+</body>
+</html>

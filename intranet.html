@@ -3,44 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Shared student and staff intranet sign-in page demonstration for Nexu University.">
-  <title>Student &amp; Staff Intranet | Nexu University</title>
+  <meta name="description" content="Sign in to the Nexu University student and staff intranet.">
+  <title>Intranet Sign-in | Nexu University</title>
   <link rel="stylesheet" href="style.css">
+  <script src="portal.js" defer></script>
 </head>
-<body class="intranet-landing">
+
+<body class="nexu-portal" data-page="login">
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <main class="portal-screen" id="main-content">
-    <div class="portal-content">
-      <a class="portal-brand" href="index.html" aria-label="Nexu University home">
+
+  <header class="nexu-header">
+    <div class="nexu-shell nexu-header-bar">
+      <a class="nexu-brand" href="index.html" aria-label="Nexu University home">
         <img src="assets/images/nexu-logo.png" alt="Nexu University">
       </a>
-      <p class="portal-kicker">Nexu University Community</p>
-      <h1>Student &amp; Staff Intranet</h1>
 
-      <section class="portal-panel" aria-labelledby="login-title">
-        <div class="intranet-login-fields">
-          <label for="intranetId">Student or Staff ID</label>
-          <input id="intranetId" type="text" autocomplete="off" placeholder="Enter your ID">
-          <label for="intranetPassword">Password</label>
-          <input id="intranetPassword" type="password" autocomplete="off" placeholder="Enter your password">
-          <button class="button button-primary intranet-login-button" type="button" id="intranetLoginButton">Login</button>
-          <p class="form-status intranet-login-status" id="intranetLoginStatus" role="status" aria-live="polite"></p>
-        </div>
+      <nav class="nexu-header-nav" aria-label="University links">
+        <a href="index.html">University home</a>
+        <a href="contact.html">Contact support</a>
+      </nav>
+    </div>
+  </header>
 
-        <div class="portal-quick-links">
-          <span>Quick Links</span>
-          <a href="index.html#home">Home</a>
-          <a href="index.html#academics">Programme Directory</a>
-        </div>
-
-        <div class="portal-panel-footer">
-          <a href="contact.html">Need help? Contact us</a>
+  <main class="nexu-shell nexu-sign-in-main" id="main-content">
+    <div class="nexu-sign-in-layout">
+      <section class="nexu-campus-panel" aria-labelledby="intranet-heading">
+        <div>
+          <p class="nexu-section-label">Nexu University</p>
+          <h1 id="intranet-heading">Student &amp; Staff Intranet</h1>
         </div>
       </section>
 
-      <p class="portal-copyright">&copy; 2026 Nexu University Concept. All rights reserved.</p>
+      <section class="nexu-login-card" aria-labelledby="sign-in-heading">
+        <h2 id="sign-in-heading">Sign in</h2>
+        <p class="nexu-login-intro">Use your student or staff credentials.</p>
+
+        <form class="nexu-login-form" id="loginForm" method="post">
+          <div class="nexu-form-field">
+            <label for="intranetId">Student or Staff ID</label>
+            <input id="intranetId" name="id" type="text"
+                   autocomplete="username" autocapitalize="characters"
+                   spellcheck="false" maxlength="24"
+                   placeholder="Enter your ID" required>
+          </div>
+
+          <div class="nexu-form-field">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" name="password" type="password"
+                   autocomplete="current-password" maxlength="128"
+                   placeholder="Enter your password" required>
+          </div>
+
+          <button class="nexu-button nexu-button-primary" type="submit">Sign in</button>
+          <p class="nexu-status" id="status" role="status"></p>
+        </form>
+
+        <nav class="nexu-login-links" aria-label="Quick links">
+          <a href="index.html#academics">Programme directory</a>
+        </nav>
+      </section>
     </div>
   </main>
-  <script src="script.js"></script>
+
+  <footer class="nexu-shell nexu-footer">
+    &copy; 2026 Nexu University Concept
+  </footer>
 </body>
 </html>
