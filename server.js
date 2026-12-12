@@ -5,6 +5,7 @@ const { randomBytes, scrypt, timingSafeEqual } = require('node:crypto');
 const { promisify } = require('node:util');
 const mysql = require('mysql2/promise');
 const session = require('express-session');
+const MySQLStore = require('express-mysql-session')(session);
 const { rateLimit } = require('express-rate-limit');
 
 const envFile = path.join(__dirname, '.env');
@@ -155,7 +156,7 @@ async function createAdmin() {
     console.log(`Admin ID: ${account.id}\nPassword: ${password}`);
 }
 
-function startServer() {
+async function startServer() {
     const secret = process.env.SESSION_SECRET;
     if (!secret || secret.length < 32) {
         throw new Error('Set SESSION_SECRET to at least 32 characters.');
@@ -164,6 +165,8 @@ function startServer() {
     const app = express();
     app.set('trust proxy', 1);
     const api = express.Router();
+
+    const sessionStore = new MySQLStore({}, db);
 
     if (process.env.TRUST_PROXY === 'true') app.set('trust proxy', 1);
 
@@ -189,6 +192,7 @@ function startServer() {
     api.use(session({
         name: 'nexu.sid',
         secret,
+        store: sessionStore,
         resave: false,
         saveUninitialized: false,
         cookie: { ...cookie, maxAge: 60 * 60 * 1000 }
@@ -482,6 +486,10 @@ function startServer() {
         app.get(`/${file}`, (req, res) => res.sendFile(path.join(__dirname, file)));
     }
 
+    await sessionStore.onReady();
+
+    console.log('MySQL session store ready.');
+
     app.listen(port, '0.0.0.0', () => {
         console.log(`Nexu University running on port ${port}`);
     });
@@ -499,5 +507,8 @@ if (process.argv[2] === '--create-admin') {
         })
         .finally(() => db.end());
 } else {
-    startServer();
+    startServer().catch(error => {
+        console.error('Failed to start Nexu University:', error.code || error.name);
+        process.exitCode = 1;
+    });
 }
