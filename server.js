@@ -162,6 +162,7 @@ function startServer() {
     }
 
     const app = express();
+    app.set('trust proxy', 1);
     const api = express.Router();
 
     if (process.env.TRUST_PROXY === 'true') app.set('trust proxy', 1);
